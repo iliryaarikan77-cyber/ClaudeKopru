@@ -1,0 +1,38 @@
+<div class="container">
+
+    <!-- ===== SOHBET EKRANI ===== -->
+    <div class="screen" show="{{mode === 'chat'}}">
+        <text class="title">Claude</text>
+        <div class="msgs" onswipe="onSwipe">
+            <text class="ai" for="{{view}}">{{$item}}</text>
+        </div>
+        <text class="status">{{status}}</text>
+        <input type="button" class="btn-write" value="Yaz" onclick="openKeyboard"></input>
+    </div>
+
+    <!-- ===== KLAVYE EKRANI ===== -->
+    <div class="screen kb" show="{{mode === 'kb'}}">
+        <text class="draft">{{draftView}}</text>
+
+        <div class="row">
+            <text class="key" for="{{row1}}" onclick="press($item)">{{$item}}</text>
+        </div>
+        <div class="row">
+            <text class="key" for="{{row2}}" onclick="press($item)">{{$item}}</text>
+        </div>
+        <div class="row">
+            <text class="key" for="{{row3}}" onclick="press($item)">{{$item}}</text>
+        </div>
+
+        <div class="row">
+            <text class="key-wide" onclick="toggleLayer">{{layerLabel}}</text>
+            <text class="key-space" onclick="space">boşluk</text>
+            <text class="key-wide" onclick="del">sil</text>
+        </div>
+        <div class="row">
+            <text class="key-cancel" onclick="cancel">X</text>
+            <text class="key-send" onclick="send">Gönder</text>
+        </div>
+    </div>
+
+</div>
