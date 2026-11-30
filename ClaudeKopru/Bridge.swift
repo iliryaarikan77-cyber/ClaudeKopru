@@ -21,7 +21,11 @@ final class Bridge: ObservableObject {
 
     private let claude = ClaudeClient()
     private let keepAlive = KeepAlive()
+    #if canImport(WearEngineSDK)
+    private var link: WatchLink = WearEngineLink()
+    #else
     private var link: WatchLink = PlaceholderLink()
+    #endif
     private var started = false
 
     var hasKey: Bool { !(Keychain.load("apiKey") ?? "").isEmpty }
